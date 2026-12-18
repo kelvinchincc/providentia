@@ -4,7 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { and, eq, gte, sum } from 'drizzle-orm';
+import { and, eq, gt, gte, sum } from 'drizzle-orm';
 import { db } from '../db';
 import { gem, stat } from '../db/schemas';
 import { GemType } from '#lib/constants/gem-type.js';
@@ -69,7 +69,8 @@ export async function updateStats(tx: Transaction, userId: string) {
 				.where(
 					and(
 						eq(gem.userId, userId),
-						gte(gem.obtainedAt, dayjs().subtract(30, 'day').unix())
+						gte(gem.obtainedAt, dayjs().subtract(30, 'day').unix()),
+						gt(gem.amount, 0)
 					)
 				)
 		]);
@@ -175,7 +176,8 @@ export async function lazyUpdateStats(tx: Transaction, params: LazyUpdateStatsPa
 		.where(
 			and(
 				eq(gem.userId, params.userId),
-				gte(gem.obtainedAt, dayjs().subtract(30, 'day').unix())
+				gte(gem.obtainedAt, dayjs().subtract(30, 'day').unix()),
+				gt(gem.amount, 0)
 			)
 		);
 
