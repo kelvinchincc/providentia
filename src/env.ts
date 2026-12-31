@@ -1,5 +1,6 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 import { building } from '$app/env';
+import z from 'zod';
 
 // Skip validation while building (e.g. `docker build`, where `.env` is not in the context).
 // Runtime still validates on server start.
@@ -27,5 +28,6 @@ export const variables = defineEnvVars({
 	BUFFER_FACTOR: { schema: number('BUFFER_FACTOR'), public: true },
 	TOTAL_WEEKLY_GEMS_OBTAINABLE: {
 		schema: (value) => Number.parseInt(value ?? '0') || 0
-	}
+	},
+	INSTANCE_NAME: { schema: z.string().optional(), public: true }
 });

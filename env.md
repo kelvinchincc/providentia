@@ -4,6 +4,16 @@ Environment variables are used to configure the application without hardcoding v
 for easier configuration and deployment across different environments (development, testing, production). Example
 environment file can be found in `.env.example`. You can copy this file to `.env` and modify the values as needed.
 
+## INSTANCE_NAME
+
+Instance name of the Providentia instance, will be uses as the title of the app
+
+Eg:
+
+```
+INSTANCE_NAME=Test Instance
+```
+
 ## DATABASE_URL
 
 The URL for the database connection. This should be in the format:
